@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MealPlanner - Recipe</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Barre de navigation commune -->
+    <nav class="navbar">
+        <span class="brand">MealPlanner</span>
+        <a href="index.html">Recipes</a>
+        <a href="form.html">New recipe</a>
+        <a href="menu.html">Weekly menu</a>
+    </nav>
+
+    <main>
+        <!-- Message d'erreur renvoyé par le service (ex. 409) -->
+        <div id="error" class="error hidden"></div>
+
+        <!-- Détail de la recette, construit en JavaScript -->
+        <article id="recipe" class="card hidden">
+            <h1 id="title"></h1>
+            <p id="description"></p>
+            <p id="meta" class="meta"></p>
+            <div id="tags"></div>
+
+            <!-- Nombre de personnes : quantités recalculées par le serveur -->
+            <p>
+                <label for="servings">Servings</label>
+                <input type="number" id="servings" min="1">
+            </p>
+
+            <h2>Ingredients</h2>
+            <table>
+                <thead>
+                    <tr><th>Ingredient</th><th>Quantity</th><th>Category</th></tr>
+                </thead>
+                <tbody id="ingredients"></tbody>
+            </table>
+
+            <h2>Steps</h2>
+            <ol id="steps"></ol>
+
+            <div class="actions">
+                <a id="edit" class="btn">Edit</a>
+                <button id="delete" class="btn danger">Delete</button>
+                <button id="export" class="btn cancel">Export XML</button>
+            </div>
+        </article>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/recipe.js"></script>
+</body>
+</html>

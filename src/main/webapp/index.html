@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MealPlanner - Recipes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Barre de navigation commune -->
+    <nav class="navbar">
+        <span class="brand">MealPlanner</span>
+        <a href="index.html">Recipes</a>
+        <a href="form.html">New recipe</a>
+        <a href="menu.html">Weekly menu</a>
+    </nav>
+
+    <main>
+        <h1>Recipes</h1>
+
+        <!-- Message d'erreur renvoyé par le service -->
+        <div id="error" class="error hidden"></div>
+
+        <!-- Recherche par mot-clé, filtre par tag et par durée maximale -->
+        <form id="filters" class="filters">
+            <input type="search" id="q" placeholder="Search a recipe...">
+            <select id="tag">
+                <option value="">All tags</option>
+            </select>
+            <input type="number" id="maxTime" min="1" placeholder="Max time (min)">
+            <button type="submit" class="btn">Search</button>
+        </form>
+
+        <!-- Cartes des recettes, construites en JavaScript -->
+        <div id="recipes" class="recipes"></div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MealPlanner - Weekly menu</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Barre de navigation commune -->
+    <nav class="navbar">
+        <span class="brand">MealPlanner</span>
+        <a href="index.html">Recipes</a>
+        <a href="form.html">New recipe</a>
+        <a href="menu.html">Weekly menu</a>
+    </nav>
+
+    <main>
+        <h1>Weekly menu <span id="week" class="meta"></span></h1>
+
+        <!-- Message d'erreur renvoyé par le service -->
+        <div id="error" class="error hidden"></div>
+
+        <!-- Une ligne par jour, une colonne par repas ; chaque modification est enregistrée -->
+        <table>
+            <thead>
+                <tr><th>Day</th><th>Lunch</th><th>Dinner</th></tr>
+            </thead>
+            <tbody id="menu"></tbody>
+        </table>
+
+        <div class="actions">
+            <button id="clear" class="btn danger">Clear the week</button>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>

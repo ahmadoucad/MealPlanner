@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MealPlanner - Recipe form</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Barre de navigation commune -->
+    <nav class="navbar">
+        <span class="brand">MealPlanner</span>
+        <a href="index.html">Recipes</a>
+        <a href="form.html">New recipe</a>
+        <a href="menu.html">Weekly menu</a>
+    </nav>
+
+    <main>
+        <h1 id="formTitle">New recipe</h1>
+
+        <!-- Message d'erreur renvoyé par le service (400) -->
+        <div id="error" class="error hidden"></div>
+
+        <!-- Formulaire complet, envoyé en JSON (POST ou PUT) -->
+        <form id="recipeForm" class="form card">
+            <label for="title">Title</label>
+            <input type="text" id="title">
+
+            <label for="description">Description</label>
+            <textarea id="description" rows="3"></textarea>
+
+            <label for="duration">Duration (min)</label>
+            <input type="number" id="duration" min="1">
+
+            <label for="servingsInput">Servings</label>
+            <input type="number" id="servingsInput" min="1">
+
+            <label for="tagsInput">Tags (comma separated)</label>
+            <input type="text" id="tagsInput" placeholder="vegetarian, quick">
+
+            <label for="rating">Rating</label>
+            <select id="rating">
+                <option value="">-</option>
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            </select>
+
+            <label><input type="checkbox" id="favorite"> Favorite</label>
+
+            <label>Ingredients (name, quantity, unit, category)</label>
+            <div id="ingredientRows"></div>
+            <button type="button" id="addIngredient" class="btn cancel">+ Ingredient</button>
+
+            <label for="stepsInput">Steps (one per line)</label>
+            <textarea id="stepsInput" rows="5"></textarea>
+
+            <div class="actions">
+                <button type="submit" class="btn success">Save</button>
+                <a href="index.html" class="btn cancel">Cancel</a>
+            </div>
+        </form>
+
+        <!-- Création rapide : formulaire HTML classique, sans JavaScript (redirection 303) -->
+        <section id="quick">
+            <h2>Quick create</h2>
+            <form class="form card" action="api/recipes" method="post">
+                <label for="qTitle">Title</label>
+                <input type="text" id="qTitle" name="title">
+                <label for="qDuration">Duration (min)</label>
+                <input type="number" id="qDuration" name="duration">
+                <label for="qServings">Servings</label>
+                <input type="number" id="qServings" name="servings">
+                <label for="qTags">Tags (comma separated)</label>
+                <input type="text" id="qTags" name="tags">
+                <div class="actions">
+                    <button type="submit" class="btn success">Quick create</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/form.js"></script>
+</body>
+</html>

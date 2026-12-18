@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Pancakes",
+    "description": "Fluffy pancakes for breakfast.",
+    "duration": 20,
+    "servings": 4,
+    "tags": ["dessert", "quick"],
+    "rating": 4,
+    "favorite": false,
+    "ingredients": [
+      { "name": "Flour", "quantity": 250, "unit": "g", "category": "grocery" },
+      { "name": "Milk", "quantity": 500, "unit": "mL", "category": "dairy" },
+      { "name": "Eggs", "quantity": 2, "unit": "", "category": "dairy" }
+    ],
+    "steps": ["Mix all the ingredients.", "Cook the pancakes in a hot pan."]
+  },
+  {
+    "title": "Tomato soup",
+    "description": "A simple and warming soup.",
+    "duration": 30,
+    "servings": 4,
+    "tags": ["vegetarian", "winter"],
+    "rating": 3,
+    "favorite": false,
+    "ingredients": [
+      { "name": "Tomatoes", "quantity": 1, "unit": "kg", "category": "vegetables" },
+      { "name": "Onions", "quantity": 1, "unit": "", "category": "vegetables" }
+    ],
+    "steps": ["Cook the vegetables.", "Blend and season."]
+  },
+  {
+    "title": "",
+    "duration": 10,
+    "servings": 2
+  }
+]

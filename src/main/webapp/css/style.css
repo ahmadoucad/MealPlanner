@@ -1,0 +1,316 @@
+:root {
+  /* Couleurs principales */
+  --color-primary: #2c3e50;
+  --color-secondary: #27ae60;
+  --color-danger: #e74c3c;
+  --color-info: #3498db;
+  --color-cancel: #95a5a6;
+  --color-star: #f1c40f;
+  --color-heart: #e84393;
+  --color-white: #ffffff;
+  --color-muted: #7f8c8d;
+
+  /* Couleurs hover */
+  --color-secondary-hover: #219a52;
+  --color-danger-hover: #c0392b;
+  --color-info-hover: #2980b9;
+  --color-cancel-hover: #7f8c8d;
+
+  /* Navbar */
+  --navbar-bg: #1a1a2e;
+  --navbar-text: #cccccc;
+  --navbar-text-hover: #ffffff;
+
+  /* Pages */
+  --page-bg: #ecf0f1;
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --tag-bg: #dfe6e9;
+
+  /* Formulaires */
+  --form-border: #cccccc;
+  --form-label-color: #555555;
+
+  /* Erreur */
+  --error-bg: #fdecea;
+
+  /* Typographie */
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-size-sm: 12px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 24px;
+  --font-size-icon: 20px;
+
+  /* Espacements */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 15px;
+  --spacing-lg: 20px;
+  --spacing-xl: 30px;
+
+  /* Dimensions */
+  --content-max-width: 1100px;
+  --card-min-width: 260px;
+  --form-max-width: 640px;
+  --slot-input-width: 64px;
+
+  /* Bordures */
+  --border-radius: 8px;
+  --border-radius-sm: 4px;
+  --border-radius-pill: 12px;
+  --border-width-lg: 4px;
+}
+
+/* Réinitialisation */
+* {
+  box-sizing: border-box;
+}
+
+/* Mise en page générale */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  background-color: var(--page-bg);
+  color: var(--color-primary);
+}
+
+/* Barre de navigation principale */
+.navbar {
+  display: flex; /* Les éléments sont alignés en ligne */
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--navbar-bg);
+}
+
+/* Nom de l'application */
+.brand {
+  font-weight: bold;
+  font-size: var(--font-size-lg);
+  color: var(--navbar-text-hover);
+}
+
+/* Liens de navigation */
+.navbar a {
+  color: var(--navbar-text);
+  text-decoration: none; /* Supprime le soulignement des liens */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Changement de couleur au survol des liens */
+.navbar a:hover {
+  color: var(--navbar-text-hover);
+}
+
+/* Contenu central */
+main {
+  max-width: var(--content-max-width);
+  margin: 0 auto; /* Centrage horizontal */
+  padding: var(--spacing-lg);
+}
+
+/* Titres */
+h1 {
+  font-size: var(--font-size-xl);
+}
+
+/* Barre de recherche et de filtres */
+.filters {
+  display: flex;
+  flex-wrap: wrap; /* Passe à la ligne sur petit écran */
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Champs de saisie */
+input, select, textarea {
+  padding: var(--spacing-sm);
+  border: 1px solid var(--form-border);
+  border-radius: var(--border-radius-sm);
+  font: inherit;
+}
+
+/* Grille de cartes de recettes */
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Carte (recette, formulaire, détail) */
+.card {
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  background-color: var(--card-bg);
+  box-shadow: 0 1px 4px var(--card-shadow); /* Légère ombre pour un effet relief */
+}
+
+/* En-tête de carte : titre et cœur */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Titre d'une recette */
+.card h3 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+/* Lien vers le détail */
+.card h3 a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.card h3 a:hover {
+  color: var(--color-info);
+}
+
+/* Informations secondaires (durée, personnes) */
+.meta {
+  margin: var(--spacing-sm) 0;
+  color: var(--color-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Tags sous forme de pastilles */
+.tag {
+  display: inline-block;
+  margin: 0 var(--spacing-xs) var(--spacing-xs) 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--border-radius-pill);
+  background-color: var(--tag-bg);
+  font-size: var(--font-size-sm);
+}
+
+/* Boutons icônes (étoiles, cœur) */
+.icon-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: var(--font-size-icon);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Étoiles de la note */
+.star {
+  color: var(--form-border);
+}
+
+.star.on {
+  color: var(--color-star);
+}
+
+/* Cœur du favori */
+.heart {
+  color: var(--form-border);
+}
+
+.heart.on {
+  color: var(--color-heart);
+}
+
+/* Style commun des boutons */
+.btn {
+  display: inline-block;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--color-info);
+  color: var(--color-white);
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:hover { background-color: var(--color-info-hover); }
+
+/* Variantes de boutons */
+.btn.success { background-color: var(--color-secondary); }
+.btn.success:hover { background-color: var(--color-secondary-hover); }
+.btn.danger { background-color: var(--color-danger); }
+.btn.danger:hover { background-color: var(--color-danger-hover); }
+.btn.cancel { background-color: var(--color-cancel); }
+.btn.cancel:hover { background-color: var(--color-cancel-hover); }
+
+/* Conteneur des boutons d'action */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+/* Formulaire : champs empilés */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-width: var(--form-max-width);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* Labels */
+.form label {
+  font-weight: bold;
+  color: var(--form-label-color);
+}
+
+/* Ligne d'un ingrédient dans le formulaire */
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr auto;
+  gap: var(--spacing-xs);
+}
+
+/* Tableau (ingrédients, menu) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--card-bg);
+}
+
+th, td {
+  padding: var(--spacing-sm);
+  border-bottom: 1px solid var(--tag-bg);
+  text-align: left;
+}
+
+/* Cellule d'un créneau du menu */
+.slot {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.slot select {
+  flex: 1;
+}
+
+.slot input {
+  width: var(--slot-input-width);
+}
+
+/* Message d'erreur avec fond rouge clair et bordure gauche rouge */
+.error {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-left: var(--border-width-lg) solid var(--color-danger);
+  border-radius: var(--border-radius-sm);
+  background-color: var(--error-bg);
+  color: var(--color-danger);
+}
+
+/* Élément masqué */
+.hidden {
+  display: none;
+}
+/* Ligne d'ingrédient : évite le débordement du bouton supprimer */
+.ingredient-row > * {
+  min-width: 0;
+}

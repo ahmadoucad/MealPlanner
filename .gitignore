@@ -1,0 +1,3 @@
+target/*
+!target/mealplanner.war
+.vscode/
